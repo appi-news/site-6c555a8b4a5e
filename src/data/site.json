@@ -1,0 +1,53 @@
+{
+  "platform": {
+    "siteUrl": "https://site-6c555a8b4a5e.appi-news.workers.dev",
+    "gaId": null,
+    "gscToken": null
+  },
+  "fields": {
+    "org.name": "試跑牙醫診所三",
+    "org.tagline": "看診時間長、解釋清楚",
+    "contact.phone": "04-2222-3333",
+    "contact.email": "lightman.chang@gmail.com",
+    "contact.address": "臺中市西區試跑路 1 號",
+    "contact.line": "",
+    "contact.mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E8%A9%A6%E8%B7%91%E8%B7%AF%201%20%E8%99%9F"
+  },
+  "repeats": {
+    "service": [
+      {
+        "service.title": "洗牙與牙周治療",
+        "service.desc": ""
+      },
+      {
+        "service.title": "蛀牙填補",
+        "service.desc": ""
+      },
+      {
+        "service.title": "根管治療",
+        "service.desc": ""
+      },
+      {
+        "service.title": "兒童牙科",
+        "service.desc": ""
+      }
+    ]
+  },
+  "sections": {
+    "hero": true,
+    "menu": false,
+    "gallery": true,
+    "about": true,
+    "blog": true,
+    "contact": true,
+    "footer": true
+  },
+  "images": {},
+  "author": {
+    "name": "王試跑三",
+    "title": "院長",
+    "credentials": [
+      "牙醫師證書"
+    ]
+  }
+}

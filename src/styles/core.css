@@ -1,0 +1,82 @@
+/* core 的頁面與元件樣式。只用版型提供的必備 token：
+   --c-bg --c-surface --c-text --c-muted --c-link --c-accent --c-on-accent --c-border
+   --font-body --font-heading --content-width
+   字級最小 1.125rem（18px）。 */
+
+[hidden] { display: none !important; }
+
+.core-page {
+  max-width: min(var(--content-width), 48rem);
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+.core-title {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.core-page a { color: var(--c-link); text-underline-offset: 0.2em; }
+.core-page h2 { margin: 2.5rem 0 1rem; font-family: var(--font-heading); font-size: 2rem; line-height: 1.3; }
+.core-page h3 { margin: 2rem 0 0.75rem; font-family: var(--font-heading); font-size: 1.75rem; line-height: 1.3; }
+.core-page img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+
+.article-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 1.5rem; color: var(--c-muted); font-size: 1.125rem; }
+.article-cover { display: block; width: 100%; margin: 0 0 1.5rem; }
+.article-tldr { margin: 0 0 2rem; padding: 1.25rem 1.5rem; background: var(--c-surface); border-left: 0.25rem solid var(--c-accent); border-radius: 0.5rem; }
+.article-tldr h2 { margin: 0 0 0.5rem; font-size: 1.25rem; color: var(--c-muted); }
+.article-tldr p { margin: 0; }
+.article-body { overflow-wrap: anywhere; }
+.article-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 1.25rem; }
+.article-body th, .article-body td { padding: 0.5rem 0.75rem; border: 1px solid var(--c-border); text-align: left; }
+.article-body blockquote { margin: 1.5rem 0; padding: 0.25rem 1.25rem; border-left: 0.25rem solid var(--c-border); color: var(--c-muted); }
+.article-body pre { padding: 1rem; overflow-x: auto; background: var(--c-surface); border-radius: 0.5rem; font-size: 1.125rem; }
+.article-faq details { padding: 1rem 0; border-bottom: 1px solid var(--c-border); }
+.article-faq summary { cursor: pointer; font-weight: 600; }
+.article-references ol { padding-left: 1.5rem; font-size: 1.25rem; }
+.article-disclosure { margin: 2rem 0 0; color: var(--c-muted); font-size: 1.125rem; }
+
+.author-box { margin: 3rem 0 0; padding: 1.25rem 1.5rem; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 0.5rem; }
+.author-label { margin: 0 0 0.25rem; color: var(--c-muted); font-size: 1.125rem; }
+.author-name { margin: 0; font-weight: 700; }
+.author-title { margin-left: 0.75rem; color: var(--c-muted); font-size: 1.25rem; font-weight: 400; }
+.author-credentials { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; font-size: 1.125rem; }
+.author-credentials li { padding: 0.125rem 0.75rem; border: 1px solid var(--c-border); border-radius: 999px; }
+
+.article-list { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.article-card { padding: 1.5rem; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 0.75rem; }
+.article-card-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 0 1rem; border-radius: 0.5rem; background: var(--c-border); }
+.article-card-link { color: var(--c-link); text-decoration: none; }
+.article-card-link:hover, .article-card-link:focus-visible { text-decoration: underline; }
+.article-card-title { margin: 0 0 0.5rem; font-family: var(--font-heading); font-size: 1.75rem; line-height: 1.3; overflow-wrap: anywhere; }
+.article-card-meta { margin: 0 0 0.5rem; color: var(--c-muted); font-size: 1.125rem; }
+.article-card-desc { margin: 0; color: var(--c-text); font-size: 1.25rem; }
+.article-empty { color: var(--c-muted); font-size: 1.25rem; }
+
+/* 重複項目裡沒填的欄位（例如服務沒有說明）不佔位置；預覽套值時填了字就會出現 */
+[data-repeat-item] [data-field]:empty { display: none; }
+
+.contact-buttons { font-family: var(--font-body); font-size: 1.25rem; color: var(--c-text); }
+.contact-address { margin: 0 0 1.25rem; }
+.contact-label { font-weight: 700; }
+.contact-address .contact-label { margin-right: 0.75rem; color: var(--c-muted); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.5rem;
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  border-radius: 999px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-button:hover, .contact-button:focus-visible { outline: 0.1875rem solid var(--c-link); outline-offset: 0.125rem; }
+.contact-value { font-weight: 400; }

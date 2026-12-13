@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/core/Section.astro';
+import Field from '../components/core/Field.astro';
+import Repeat from '../components/core/Repeat.astro';
+import Image from '../components/core/Image.astro';
+import ContactButtons from '../components/core/ContactButtons.astro';
+import ArticleList from '../components/core/ArticleList.astro';
+import { field } from '../lib/site';
+import { COPY } from '../lib/copy';
+---
+<Layout title={field('org.name')} description={field('org.tagline')} isHome>
+  <Section id="hero" class="hero">
+    <Image name="hero" fallback="/assets/template/hero.jpg" alt={COPY.hero.imageAlt} width={1600} height={1089} class="hero-image" loading="eager" />
+    <Field name="org.tagline" as="p" class="hero-tagline" />
+  </Section>
+
+  <Section id="menu" requires="service" class="block">
+    <h2 class="block-title">{COPY.menu.title}</h2>
+    <div class="price-table">
+      <Repeat name="service" min={1} max={12} class="price-rows">
+        {(item: Record<string, string>) => (
+          <div class="price-row" data-repeat-item>
+            <h3 data-field="service.title">{item['service.title']}</h3>
+            <p data-field="service.desc">{item['service.desc']}</p>
+          </div>
+        )}
+      </Repeat>
+    </div>
+  </Section>
+
+  <Section id="gallery" class="block">
+    <h2 class="block-title">{COPY.gallery.title}</h2>
+    <ul class="specials">
+      {COPY.gallery.images.map((image) => (
+        <li>
+          <img src={image} alt="" width="800" height="640" loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="about" class="block block-small">
+    <h2 class="block-title">{COPY.about.title}<Field name="org.name" /></h2>
+    <p>{COPY.about.text}</p>
+  </Section>
+
+  <Section id="blog" needsArticles class="block blog">
+    <h2 class="block-title">{COPY.blog.title}</h2>
+    <ArticleList limit={3} />
+    <p class="blog-more"><a href="/articles/">{COPY.blog.more}</a></p>
+  </Section>
+
+  <Section id="contact" class="block block-small contact">
+    <h2 class="block-title">{COPY.contact.title}</h2>
+    <p class="contact-lead">{COPY.contact.lead}</p>
+    <ContactButtons />
+  </Section>
+</Layout>

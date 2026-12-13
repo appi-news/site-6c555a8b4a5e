@@ -1,0 +1,27 @@
+---
+import { CONTACT_LINKS, contactHref, field } from '../../lib/site';
+import { STRINGS } from '../../lib/strings';
+
+// 聯絡按鈕：取代版型原本的聯絡、預約、訂閱表單。沒有值（或值不合規）的按鈕隱藏。
+interface Props { class?: string }
+const { class: className } = Astro.props;
+const address = field('contact.address');
+---
+<div class:list={['contact-buttons', className]}>
+  <p class="contact-address" data-show-if="contact.address" hidden={address.trim() === ''}>
+    <span class="contact-label">{STRINGS.address}</span>
+    <span data-field="contact.address">{address}</span>
+  </p>
+  <div class="contact-actions">
+    {CONTACT_LINKS.map(({ name, kind }) => {
+      const href = contactHref(kind, field(name));
+      return (
+        <a class="contact-button" data-link={name} data-kind={kind} href={href || undefined} hidden={href === ''}
+          rel={kind === 'https' || kind === 'line' ? 'noopener' : undefined}>
+          <span class="contact-label">{STRINGS.contact[name]}</span>
+          {(kind === 'tel' || kind === 'mailto') && <span class="contact-value" data-field={name}>{field(name)}</span>}
+        </a>
+      );
+    })}
+  </div>
+</div>

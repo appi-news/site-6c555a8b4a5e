@@ -1,0 +1,33 @@
+/* 2118_chilling_cafe 的主題：深石板藍底、白色卡片、咖啡色標題（原版是咖啡廳菜單卡）。
+   色彩一律 OKLCH；字級最小 1.125rem（18px）。 */
+:root {
+  /* core 需要的必備 token */
+  --c-bg: oklch(1 0 0);
+  --c-surface: oklch(0.93 0.008 255);
+  --c-text: oklch(0.32 0 0);
+  --c-muted: oklch(0.47 0 0);
+  --c-link: oklch(0.48 0.09 60);
+  --c-accent: oklch(0.48 0.09 60);
+  --c-on-accent: oklch(1 0 0);
+  --c-border: oklch(0.86 0.01 255);
+  --font-body: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-heading: var(--font-body);
+  --content-width: 46rem;
+
+  /* 這套自己的 token */
+  --white: oklch(1 0 0);
+  --slate: oklch(0.39 0.03 245);
+  --slate-light: oklch(0.85 0.02 250);
+  --row-head: oklch(0.85 0.02 250);
+  --row-alt: oklch(0.93 0.008 255);
+  --brown: oklch(0.48 0.09 60);
+  --ink: oklch(0.32 0 0);
+  --on-dark: oklch(0.98 0 0);
+  --on-dark-muted: oklch(0.88 0.01 250);
+
+  --text-xs: 1.125rem;
+  --text-sm: 1.25rem;
+  --text-base: 1.25rem;
+  --text-lg: 1.625rem;
+  --text-xl: 2.125rem;
+}

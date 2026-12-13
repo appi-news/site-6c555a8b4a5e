@@ -1,0 +1,37 @@
+---
+import Seo from '../components/seo/Seo.astro';
+import Section from '../components/core/Section.astro';
+import Field from '../components/core/Field.astro';
+import { COPY } from '../lib/copy';
+import '../styles/theme.css';
+import '../styles/core.css';
+import '../styles/site.css';
+
+// 原版沒有導覽列：深色底上一張置中的白色菜單卡。文章入口放在頁尾。
+interface Props { title: string; description?: string; isHome?: boolean; noindex?: boolean }
+const { title, description, isHome = false, noindex = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <Seo title={title} description={description} noindex={noindex} />
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <span class="page-mark" aria-hidden="true"></span>
+        {isHome ? <Field name="org.name" as="h1" class="page-title" /> : <a class="page-title" href="/"><Field name="org.name" /></a>}
+      </header>
+
+      <main class="card">
+        <slot />
+      </main>
+
+      <Section id="footer" as="footer" class="footer">
+        <p><span>© {year}</span><Field name="org.name" /><a href="/articles/">{COPY.footer.articles}</a></p>
+      </Section>
+    </div>
+  </body>
+</html>
